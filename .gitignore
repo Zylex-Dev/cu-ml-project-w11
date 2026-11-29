@@ -8,3 +8,29 @@ wheels/
 
 # Virtual environments
 .venv
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Data: храним только структуру папок, сами данные качаются с Kaggle
+data/**
+!data/**/
+!data/**/.gitkeep
+
+# Model artifacts
+models/**
+!models/.gitkeep
+
+# Experiment trackers / caches
+mlruns/
+catboost_info/
+.cache/
+
+# Secrets
+.env
+kaggle.json
+
+# OS / IDE
+.DS_Store
+.idea/
+.vscode/

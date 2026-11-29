@@ -1,7 +1,7 @@
 [project]
 name = "cu-ml-project-w11"
 version = "0.1.0"
-description = "Add your description here"
+description = "Прогноз задержки рейсов в США (2023) по расписанию, погоде и данным о самолётах"
 readme = "README.md"
 authors = [
     { name = "Zylex-Dev", email = "zylex.develop@mail.ru" }
