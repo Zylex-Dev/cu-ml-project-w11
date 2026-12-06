@@ -6,17 +6,16 @@ import pandas as pd
 _VARS = ["tavg", "tmin", "tmax", "prcp", "snow", "wspd", "pres", "wdir"]
 
 
-def weather_features(flights: pd.DataFrame, weather: pd.DataFrame, train_mask: pd.Series,
+def weather_features(flights: pd.DataFrame, weather: pd.DataFrame, train_mask: pd.Series | None = None,
                      lag_days: int = 0) -> pd.DataFrame:
     w = weather.copy()
     w["airport_id"] = w["airport_id"].astype(str)
-    train_dates = pd.DatetimeIndex(flights.loc[train_mask, "FlightDate"].unique())
-    tw = w[w.time.isin(train_dates)]
-    norm = tw.groupby(["airport_id", tw.time.dt.month])["tavg"].mean().rename("norm")
-    norm.index = norm.index.set_names(["airport_id", "m"])
-    w["m"] = w.time.dt.month
-    w = w.merge(norm, left_on=["airport_id", "m"], right_index=True, how="left")
-    w["tavg_anom"] = w["tavg"] - w["norm"]
+    # Отклонение от нормы = tavg минус средняя tavg аэропорта за 30 прошлых дней (только прошлое,
+    # работает для любого месяца, в отличие от норм по месяцам из train).
+    w = w.sort_values(["airport_id", "time"])
+    past = (w.groupby("airport_id")["tavg"]
+            .transform(lambda s: s.shift(1).rolling(30, min_periods=7).mean()))
+    w["tavg_anom"] = w["tavg"] - past
     w["is_snow"] = (w["snow"] > 0).astype(float)
     w["is_heavy_rain"] = (w["prcp"] > 10).astype(float)
     w["is_strong_wind"] = (w["wspd"] > 30).astype(float)

@@ -70,11 +70,19 @@ def test_weather_lag(flights):
     assert {"arr_tavg", "dep_is_snow", "dep_is_heavy_rain", "dep_is_strong_wind", "dep_tavg_anom"} <= set(wf.columns)
 
 
-def test_weather_anom_train_only(flights):
+def test_weather_anom_uses_only_past_weather(flights):
     w = _weather(flights)
-    train = flights.FlightDate < "2023-01-20"
-    a = weather_features(flights, w, train)
+    a = weather_features(flights, w, flights.FlightDate < "2023-01-20")
     w2 = w.copy()
-    w2.loc[w2.time >= "2023-01-20", "tavg"] += 100
-    b = weather_features(flights, w2, train)
-    pd.testing.assert_series_equal(a.loc[train, "dep_tavg_anom"], b.loc[train, "dep_tavg_anom"])
+    w2.loc[w2.time > "2023-01-20", "tavg"] += 100
+    b = weather_features(flights, w2, flights.FlightDate < "2023-01-20")
+    on_d = flights.FlightDate == "2023-01-20"
+    pd.testing.assert_series_equal(a.loc[on_d, "dep_tavg_anom"], b.loc[on_d, "dep_tavg_anom"])
+
+
+def test_weather_anom_defined_outside_train_months():
+    f = make_flights(n_days=90, per_day=5, start="2023-07-15")
+    w = _weather(f)
+    w = pd.concat([w, _weather(f).assign(time=lambda x: x.time - pd.Timedelta(days=200))]).drop_duplicates(["airport_id", "time"])
+    wf = weather_features(f, w, f.FlightDate < "2023-08-31")
+    assert not wf.loc[f.FlightDate >= "2023-09-01", "dep_tavg_anom"].isna().any()
