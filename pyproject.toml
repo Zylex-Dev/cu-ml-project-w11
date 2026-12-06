@@ -9,6 +9,11 @@ authors = [
 requires-python = ">=3.13"
 dependencies = [
     "kaggle>=2.2.5",
+    "matplotlib>=3.11.2",
+    "numpy>=2.5.5",
+    "pandas>=3.1.1",
+    "scikit-learn>=1.9.1",
+    "seaborn>=0.13.2",
     "six>=1.17.0",
 ]
 
@@ -18,3 +23,10 @@ cu-ml-project-w11 = "cu_ml_project_w11:main"
 [build-system]
 requires = ["uv_build>=0.13.7,<0.14.0"]
 build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "ipykernel>=7.4.0",
+    "jupyterlab>=4.6.6",
+    "nbconvert>=7.17.2",
+]

@@ -58,7 +58,13 @@ uv sync
 uv run kaggle datasets download -d bordanova/2023-us-civil-flights-delay-meteo-and-aircraft -p data/raw --unzip
 ```
 
-Порядок запуска ноутбуков и скриптов появится здесь по мере работы.
+```bash
+uv run jupyter lab
+```
+
+Ноутбуки:
+
+1. `notebooks/EDA_Airport_delay.ipynb`: EDA, аномалии, baseline. Целиком выполняется примерно за минуту.
 
 ## Результаты
 
