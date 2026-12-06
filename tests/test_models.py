@@ -41,3 +41,21 @@ def test_fit_eval_sample_and_masks():
     va = ((fs.dates >= "2023-06-01") & (fs.dates < "2023-07-01")).to_numpy()
     _, m = fit_eval("logreg", fs, train_mask=tr, val_mask=va, train_sample=1000)
     assert m["n_train"] == 1000 and m["n_val"] == va.sum()
+
+
+def test_fit_eval_refuses_test_rows():
+    fs = synthetic_fs()
+    test = (fs.split == "test").to_numpy()
+    tr = (fs.split == "train").to_numpy()
+    with pytest.raises(PermissionError):
+        fit_eval("logreg", fs, val_mask=test)
+    with pytest.raises(PermissionError):
+        fit_eval("logreg", fs, train_mask=tr | test)
+    _, m = fit_eval("logreg", fs, val_mask=test, allow_test=True)
+    assert m["n_val"] == test.sum()
+
+
+def test_save_model_to_custom_dir(tmp_path):
+    from cu_ml_project_w11.models.train import save_model
+    path = save_model({"a": 1}, "m", out_dir=tmp_path)
+    assert path == tmp_path / "m.joblib" and path.exists()

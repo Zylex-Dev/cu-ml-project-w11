@@ -29,13 +29,16 @@ def stratified_sample(idx: np.ndarray, y: np.ndarray, n: int, seed: int = 42) ->
 
 
 def fit_eval(name: str, fs: FeatureSet, features: list[str] | None = None, params: dict | None = None,
-             train_sample: int | None = None, seed: int = 42, train_mask=None, val_mask=None):
+             train_sample: int | None = None, seed: int = 42, train_mask=None, val_mask=None, allow_test: bool = False):
     feats = list(fs.X.columns) if features is None else list(features)
     cat = [c for c in fs.cat_cols if c in feats]
     num = [c for c in fs.num_cols if c in feats]
     y = fs.y.to_numpy()
     tr_mask = (fs.split == "train").to_numpy() if train_mask is None else np.asarray(train_mask)
     va_mask = (fs.split == "val").to_numpy() if val_mask is None else np.asarray(val_mask)
+    is_test = (fs.split == "test").to_numpy()
+    if not allow_test and (is_test & (tr_mask | va_mask)).any():
+        raise PermissionError("Маска захватывает test-период; для этапа 4 передайте allow_test=True")
     tr_idx = stratified_sample(np.flatnonzero(tr_mask), y, train_sample, seed)
     va_idx = np.flatnonzero(va_mask)
     X = fs.X if feats == list(fs.X.columns) else fs.X[feats]  # без лишней копии 3 ГБ
@@ -64,8 +67,9 @@ def fit_eval(name: str, fs: FeatureSet, features: list[str] | None = None, param
     return model, metrics
 
 
-def save_model(model, name: str):
-    MODELS_DIR.mkdir(parents=True, exist_ok=True)
-    path = MODELS_DIR / f"{name}.joblib"
+def save_model(model, name: str, out_dir=None):
+    out_dir = MODELS_DIR if out_dir is None else out_dir
+    out_dir.mkdir(parents=True, exist_ok=True)
+    path = out_dir / f"{name}.joblib"
     joblib.dump(model, path)
     return path

@@ -61,9 +61,10 @@ def best_params(study: optuna.Study) -> dict:
     return _clean(study.best_params)
 
 
-def save_params(name: str, params: dict, metrics: dict):
-    CONFIGS_DIR.mkdir(parents=True, exist_ok=True)
-    path = CONFIGS_DIR / f"tuned_{name}.yaml"
+def save_params(name: str, params: dict, metrics: dict, out_dir=None):
+    out_dir = CONFIGS_DIR if out_dir is None else out_dir
+    out_dir.mkdir(parents=True, exist_ok=True)
+    path = out_dir / f"tuned_{name}.yaml"
     path.write_text(yaml.safe_dump({"model": name, "params": params,
                                     "val_metrics": {k: float(v) for k, v in metrics.items()}},
                                    allow_unicode=True, sort_keys=False))
