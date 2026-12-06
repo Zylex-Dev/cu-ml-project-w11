@@ -37,3 +37,8 @@ def test_save_params(tmp_path, monkeypatch):
     monkeypatch.setattr(tune_mod, "CONFIGS_DIR", tmp_path)
     path = save_params("lgbm", {"num_leaves": 63}, {"roc_auc": 0.7})
     assert path.exists() and "num_leaves: 63" in path.read_text()
+
+
+def test_save_params_to_custom_dir(tmp_path):
+    path = save_params("lgbm", {"num_leaves": 63}, {"roc_auc": 0.7}, out_dir=tmp_path)
+    assert path.parent == tmp_path and path.exists()
