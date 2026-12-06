@@ -1,0 +1,10 @@
+model: catboost
+params:
+  learning_rate: 0.032073144849806605
+  depth: 6
+  l2_leaf_reg: 23.319296643224593
+  random_strength: 2.8440274960017984
+  bagging_temperature: 0.9537416442210995
+  auto_class_weights: SqrtBalanced
+val_metrics:
+  val_auc_1M: 0.6788138292852067

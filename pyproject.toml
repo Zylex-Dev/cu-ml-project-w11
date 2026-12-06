@@ -8,10 +8,16 @@ authors = [
 ]
 requires-python = ">=3.13"
 dependencies = [
+    "catboost>=1.2.10",
+    "joblib>=1.6.0",
     "kaggle>=2.2.5",
+    "lightgbm>=4.7.0",
     "matplotlib>=3.11.2",
     "numpy>=2.5.5",
+    "optuna>=5.1.0",
     "pandas>=3.1.1",
+    "pyarrow>=26.0.1",
+    "pyyaml>=6.0.4",
     "scikit-learn>=1.9.1",
     "seaborn>=0.13.2",
     "six>=1.17.0",
@@ -29,4 +35,5 @@ dev = [
     "ipykernel>=7.4.0",
     "jupyterlab>=4.6.6",
     "nbconvert>=7.17.2",
+    "pytest>=9.2.0",
 ]

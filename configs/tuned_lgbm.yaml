@@ -1,0 +1,14 @@
+model: lgbm
+params:
+  learning_rate: 0.0718193105090936
+  num_leaves: 111
+  min_child_samples: 49
+  colsample_bytree: 0.7380537288991227
+  subsample: 0.9708601847130276
+  reg_lambda: 2.727244965605399
+  reg_alpha: 0.003029636786958711
+  scale_pos_weight: 1.0647093363324818
+  cat_smooth: 83.91714096290112
+  min_data_per_group: 73
+val_metrics:
+  val_auc_1M: 0.6742051730448787
