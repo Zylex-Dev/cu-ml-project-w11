@@ -1,0 +1,151 @@
+model: lgbm
+params:
+  learning_rate: 0.0718193105090936
+  num_leaves: 111
+  min_child_samples: 49
+  colsample_bytree: 0.7380537288991227
+  subsample: 0.9708601847130276
+  reg_lambda: 2.727244965605399
+  reg_alpha: 0.003029636786958711
+  scale_pos_weight: 1.0647093363324818
+  cat_smooth: 83.91714096290112
+  min_data_per_group: 73
+features:
+- Airline
+- Dep_Airport
+- Arr_Airport
+- route
+- Manufacturer
+- Model
+- Distance_type
+- Aicraft_age
+- Day_Of_Week
+- month
+- dow
+- doy
+- week
+- is_holiday
+- days_to_holiday
+- days_from_holiday
+- dep_n_day
+- dep_load_ratio
+- arr_n_day
+- arr_load_ratio
+- airline_dep_n_day
+- tail_legs_day
+- dep_late_rate_1d
+- dep_n_1d
+- dep_mean_delay_1d
+- dep_late_rate_7d
+- dep_n_7d
+- dep_mean_delay_7d
+- dep_late_rate_28d
+- dep_n_28d
+- dep_mean_delay_28d
+- dep_weather_share_28d
+- dep_nas_share_28d
+- dep_cancel_rate_28d
+- arr_late_rate_1d
+- arr_n_1d
+- arr_mean_delay_1d
+- arr_late_rate_7d
+- arr_n_7d
+- arr_mean_delay_7d
+- arr_late_rate_28d
+- arr_n_28d
+- arr_mean_delay_28d
+- arr_weather_share_28d
+- arr_nas_share_28d
+- arr_cancel_rate_28d
+- airline_late_rate_1d
+- airline_n_1d
+- airline_mean_delay_1d
+- airline_late_rate_7d
+- airline_n_7d
+- airline_mean_delay_7d
+- airline_late_rate_28d
+- airline_n_28d
+- airline_mean_delay_28d
+- airline_weather_share_28d
+- airline_nas_share_28d
+- airline_cancel_rate_28d
+- route_late_rate_1d
+- route_n_1d
+- route_mean_delay_1d
+- route_late_rate_7d
+- route_n_7d
+- route_mean_delay_7d
+- route_late_rate_28d
+- route_n_28d
+- route_mean_delay_28d
+- route_weather_share_28d
+- route_nas_share_28d
+- route_cancel_rate_28d
+- tail_late_rate_1d
+- tail_n_1d
+- tail_mean_delay_1d
+- tail_late_rate_7d
+- tail_n_7d
+- tail_mean_delay_7d
+- tail_late_rate_28d
+- tail_n_28d
+- tail_mean_delay_28d
+- tail_weather_share_28d
+- tail_nas_share_28d
+- tail_cancel_rate_28d
+- airline_dep_late_rate_1d
+- airline_dep_n_1d
+- airline_dep_mean_delay_1d
+- airline_dep_late_rate_7d
+- airline_dep_n_7d
+- airline_dep_mean_delay_7d
+- airline_dep_late_rate_28d
+- airline_dep_n_28d
+- airline_dep_mean_delay_28d
+- airline_dep_weather_share_28d
+- airline_dep_nas_share_28d
+- airline_dep_cancel_rate_28d
+- dep_tavg
+- dep_tmin
+- dep_tmax
+- dep_prcp
+- dep_snow
+- dep_wspd
+- dep_pres
+- dep_wdir
+- dep_is_snow
+- dep_is_heavy_rain
+- dep_is_strong_wind
+- dep_tavg_anom
+- arr_tavg
+- arr_tmin
+- arr_tmax
+- arr_prcp
+- arr_snow
+- arr_wspd
+- arr_pres
+- arr_wdir
+- arr_is_snow
+- arr_is_heavy_rain
+- arr_is_strong_wind
+- arr_tavg_anom
+- dep_lat
+- dep_lon
+- arr_lat
+- arr_lon
+- distance_km
+- route_mean_duration
+threshold: 0.2236744848277542
+train: 2023-01-01..2023-08-31 (полный)
+history_lag: 1
+weather_lag: 0
+val_metrics:
+  roc_auc: 0.6792640971341245
+  pr_auc: 0.3009641944528901
+  logloss: 0.4227340383480635
+  brier: 0.1305552857064145
+val_threshold_metrics:
+  precision: 0.26883427078475375
+  recall: 0.5482994555735397
+  f1: 0.36077738454809033
+baseline_val_auc: 0.5826460909836367
