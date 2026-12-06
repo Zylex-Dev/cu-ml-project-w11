@@ -38,7 +38,7 @@ def fit_eval(name: str, fs: FeatureSet, features: list[str] | None = None, param
     va_mask = (fs.split == "val").to_numpy() if val_mask is None else np.asarray(val_mask)
     tr_idx = stratified_sample(np.flatnonzero(tr_mask), y, train_sample, seed)
     va_idx = np.flatnonzero(va_mask)
-    X = fs.X[feats]
+    X = fs.X if feats == list(fs.X.columns) else fs.X[feats]  # без лишней копии 3 ГБ
     n_levels = {c: X[c].cat.categories.size for c in cat}
     model = make_model(name, cat, num, params, seed, n_levels)
 
