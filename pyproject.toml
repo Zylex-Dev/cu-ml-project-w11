@@ -1,14 +1,29 @@
 [project]
 name = "cu-ml-project-w11"
 version = "0.1.0"
-description = "Add your description here"
+description = "Прогноз задержки рейсов в США (2023) по расписанию, погоде и данным о самолётах"
 readme = "README.md"
 authors = [
     { name = "Zylex-Dev", email = "zylex.develop@mail.ru" }
 ]
 requires-python = ">=3.13"
 dependencies = [
+    "catboost>=1.2.10",
+    "joblib>=1.6.0",
     "kaggle>=2.2.5",
+    "kagglehub>=1.0.3",
+    "lightgbm>=4.7.0",
+    "lime>=0.2.0.1",
+    "matplotlib>=3.11.2",
+    "numpy>=2.5.5",
+    "optuna>=5.1.0",
+    "pandas>=3.1.1",
+    "pyarrow>=26.0.1",
+    "pyyaml>=6.0.4",
+    "scikit-learn>=1.9.1",
+    "scipy>=1.18.1",
+    "seaborn>=0.13.2",
+    "shap>=0.54.1",
     "six>=1.17.0",
 ]
 
@@ -18,3 +33,11 @@ cu-ml-project-w11 = "cu_ml_project_w11:main"
 [build-system]
 requires = ["uv_build>=0.13.7,<0.14.0"]
 build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "ipykernel>=7.4.0",
+    "jupyterlab>=4.6.6",
+    "nbconvert>=7.17.2",
+    "pytest>=9.2.0",
+]
